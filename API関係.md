@@ -2,14 +2,14 @@
 
 ## ベースURL
 ```
-
+http://localhost:8787
 ```
 
 ## 1. ユーザー関連 API
 
 ### ユーザー一覧取得
 - **Method:** GET
-- **URL:** `/users`
+- **URL:** `/api/users`
 - **Description:** 全ユーザーの一覧を取得
 - **Response Example:**
 ```json
@@ -25,7 +25,7 @@
 
 ### カテゴリ一覧取得
 - **Method:** GET
-- **URL:** `/categories`
+- **URL:** `/api/categories`
 - **Description:** 全カテゴリの一覧を取得
 - **Response Example:**
 ```json
@@ -43,7 +43,7 @@
 
 ### カテゴリ別備品一覧取得
 - **Method:** GET
-- **URL:** `/categories/{id}/objects`
+- **URL:** `/api/categories/{id}/objects`
 - **Description:** 指定されたカテゴリの備品一覧を取得
 - **Path Parameters:**
   - `id`: カテゴリID (例: 1)
@@ -64,7 +64,7 @@
 
 ### 備品一覧取得
 - **Method:** GET
-- **URL:** `/objects`
+- **URL:** `/api/objects`
 - **Description:** 全備品の一覧を取得
 - **Response Example:**
 ```json
@@ -81,7 +81,7 @@
 
 ### 備品作成
 - **Method:** POST
-- **URL:** `/objects`
+- **URL:** `/api/objects`
 - **Description:** 新しい備品を作成
 - **Headers:**
   - `Content-Type: application/json`
@@ -109,7 +109,7 @@
 
 ### バーコードで備品検索
 - **Method:** GET
-- **URL:** `/objects/by-code/{code}`
+- **URL:** `/api/objects/by-code/{code}`
 - **Description:** バーコードで備品を検索し、貸出状況も含めて取得
 - **Path Parameters:**
   - `code`: バーコード値 (例: PC001)
@@ -132,14 +132,14 @@
 
 ### 貸出記録一覧取得
 - **Method:** GET
-- **URL:** `/lent-records`
+- **URL:** `/api/lent-records`
 - **Description:** 貸出記録の一覧を取得
 - **Query Parameters (Optional):**
   - `status`: `active` (貸出中のみ) | `returned` (返却済みのみ)
 - **Examples:**
-  - 全記録: `/lent-records`
-  - 貸出中のみ: `/lent-records?status=active`
-  - 返却済みのみ: `/lent-records?status=returned`
+  - 全記録: `/api/lent-records`
+  - 貸出中のみ: `/api/lent-records?status=active`
+  - 返却済みのみ: `/api/lent-records?status=returned`
 - **Response Example:**
 ```json
 [
@@ -160,7 +160,7 @@
 
 ### 貸出処理
 - **Method:** POST
-- **URL:** `/lent-records`
+- **URL:** `/api/lent-records`
 - **Description:** 備品を貸し出し
 - **Headers:**
   - `Content-Type: application/json`
@@ -189,7 +189,7 @@
 
 ### 返却処理
 - **Method:** PUT
-- **URL:** `/lent-records/{id}/return`
+- **URL:** `/api/lent-records/{id}/return`
 - **Description:** 貸出中の備品を返却
 - **Path Parameters:**
   - `id`: 貸出記録ID (例: 1)
@@ -236,7 +236,7 @@
 
 ### Environment Variables
 ```
-base_url: http://localhost:8787/api
+base_url: http://localhost:8787
 ```
 
 ### Headers (共通)
